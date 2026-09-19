@@ -1,5 +1,7 @@
 # grok-ozempic wiki
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/grok-ozempic?branch=main)
+
 **grok-ozempic** — SNN-inspired quantization for Grok-scale Mixture-of-Experts models. Thin down the weights without compromising routing accuracy. Think of it as Ozempic for Grok: less bulk, same routing story.
 
 The crate (v0.3.0, crate name `grok-ozempic`) turns heavyweight Grok checkpoints into a spiking-friendly representation using a ternary SNN encoding with FP16 passthrough where necessary.
