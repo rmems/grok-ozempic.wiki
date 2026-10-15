@@ -2,10 +2,10 @@
 
 ## Prerequisites
 
-- Rust 1.88+ (`rust-version = "1.88"` in `Cargo.toml`, edition 2024)
-- `just` for the developer verification recipes
-- Python 3 for the export/helper scripts under `scripts/` (unittest fallback blocks are documented in `CLAUDE.md`)
-- A local Grok-1 checkpoint is **not** required for build/verify flows
+- Rust 1.88+ (`rust-version = "1.88"`, edition 2024)
+- `just` for developer verification recipes
+- Python 3 for scripts under `scripts/`
+- A local Grok-1 checkpoint is **not** required for build/verify
 
 ## Build
 
@@ -15,26 +15,20 @@ cd grok-ozempic
 cargo build --features cli
 ```
 
-CLI commands live behind the `cli` feature (`clap`, `anyhow`).
+Optional: `--features myelin` (or `cli,myelin`) to exercise `MyelinBackend::pack_ternary` against published `myelin-accelerator` 0.2.0 host packing. Repo-map / CI guidance for full tests: `cargo test --all-targets --features cli,myelin`.
 
-## Verify (no checkpoint needed)
-
-Named verification tiers (`just` required); `check`, `test`, `build`, `ci`, and `doctor` need no multi-GiB checkpoints:
+## Verify (no checkpoint)
 
 ```bash
-just --list            # discover all recipes
-just check             # fast fmt + clippy (--features cli) while iterating
+just --list
+just check             # fmt + clippy (--features cli)
 just test              # Rust CLI tests + Python script unittests
 just build             # cargo build --all-targets --all-features --locked
 just ci                # local pre-PR parity with GitHub Actions
-just doctor            # env/tool/path diagnosis (advisory exit 0)
+just doctor            # env/tool/path diagnosis
 ```
 
-Docker image builds and real quant pilots stay out of default `ci`.
-
-## SAAQ metadata pipeline (no weight values)
-
-The first CLI path plans and validates structural metadata only — it does **not** stream or quantize weight payloads:
+## SAAQ metadata pipeline (no weight payloads)
 
 ```bash
 cargo run --features cli -- validate-ingest --manifest dissect/grok-1/baseline.json
@@ -46,11 +40,11 @@ cargo run --features cli -- validate-grok1-artifact --manifest dissect/grok-1/ba
   --output-root /tmp/grok1-validation
 ```
 
-The combined sprint path is documented in `docs/grok1-saaq-artifact-flow.md`. The checked-in `dissect/grok-1/baseline.json` is a minimal v1 reference manifest; the authoritative source is the upstream `xai-dissect` repo.
+Combined path: `docs/grok1-saaq-artifact-flow.md`. Checked-in `dissect/grok-1/baseline.json` is a minimal v1 reference; authoritative manifests come from `xai-dissect`.
 
 ## GOZ1 packing (real quantization)
 
-The second CLI path reads actual weight values and streams them through `run_quantization` into a GOZ1 file:
+Official Grok-1 pickle shards are **not** accepted by `quantize-goz1`. Export first (e.g. `scripts/export_grok1_embedding_npy.py`), then:
 
 ```bash
 cargo run --features cli -- quantize-goz1 \
@@ -61,9 +55,13 @@ cargo run --features cli -- quantize-goz1 \
   --verify
 ```
 
-`quantize-goz1` accepts **safetensors** or a flat **`.npy`** directory only. Official Grok-1 **pickle** shards are not accepted — export them first with `scripts/export_grok1_embedding_npy.py` (see README; export tooling is tracked in GitHub #37 / Linear RM-189).
+Accepts **safetensors** or a flat **`.npy`** directory only.
 
 ## Next steps
 
-- [Architecture](Architecture) — how the crate is organized and how the GOZ1 format works.
-- [Glossary](Glossary) — SAAQ, GOZ1, ternary SNN encoding, precision tiers.
+- [Architecture](Architecture) — ownership map, stream, GOZ1, myelin seam  
+- [Glossary](Glossary) — SAAQ, GOZ1, ternary SNN, precision tiers  
+
+---
+
+*Refreshed 2026-10-15 by Wiki Keeper (Grok Bot) from code at `main` @ [`4a9a1a1`](https://github.com/rmems/grok-ozempic/commit/4a9a1a18811b2daf834911d246c55a3568adfcab) (crate `0.3.0`).* 
