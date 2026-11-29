@@ -2,6 +2,8 @@
 
 # grok-ozempic wiki
 
+**Project status:** The maintainer has paused work while continuing to study machine learning.
+
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/grok-ozempic?branch=main)
 
 **Experimental out-of-core Grok-1 quantization with measured routing and residual-fidelity tradeoffs.** The crate turns heavyweight MoE checkpoints into a spiking-friendly representation using ternary SNN encoding, with FP16 conversion or passthrough where routing-critical tensors must stay protected. Grok-1 is the reference family; the planner and alignment engine are reusable.
@@ -43,4 +45,10 @@ CLI binary `grok-ozempic` (requires `--features cli`): `validate-ingest`, `smoke
 
 ---
 
-*Refreshed 2026-10-15 by Wiki Keeper (Grok Bot) from code at `main` @ [`4a9a1a1`](https://github.com/rmems/grok-ozempic/commit/4a9a1a18811b2daf834911d246c55a3568adfcab) (crate `0.3.0`).* 
+## Latest documentation refresh
+
+- [Maintenance status and developer tooling](Getting-Started#maintenance-status-and-developer-tooling)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/grok-ozempic?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/grok-ozempic/tree/63f09d2b5cdfc7dd9fae81477f1faf3d05ebc6bc)
+
+*Wiki updates by Codex (OpenAI).*

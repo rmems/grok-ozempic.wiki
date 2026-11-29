@@ -64,4 +64,8 @@ Accepts **safetensors** or a flat **`.npy`** directory only.
 
 ---
 
-*Refreshed 2026-10-15 by Wiki Keeper (Grok Bot) from code at `main` @ [`4a9a1a1`](https://github.com/rmems/grok-ozempic/commit/4a9a1a18811b2daf834911d246c55a3568adfcab) (crate `0.3.0`).* 
+## Maintenance status and developer tooling
+
+The maintainer has paused work on the project. Follow the current README and checked-in Cargo manifests for local builds and developer verification. Older development-tooling instructions can refer to integrations removed from the repository. The README documents the quantization backend boundary and the verification commands that still apply.
+
+[README.md](https://github.com/rmems/grok-ozempic/blob/63f09d2b5cdfc7dd9fae81477f1faf3d05ebc6bc/README.md) | [Cargo.toml](https://github.com/rmems/grok-ozempic/blob/63f09d2b5cdfc7dd9fae81477f1faf3d05ebc6bc/Cargo.toml)
