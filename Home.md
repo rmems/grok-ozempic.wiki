@@ -1,6 +1,8 @@
-![Banner](images/banner.jpg)
-
 # grok-ozempic wiki
+
+![A dense layered block of weights passing through a narrowing channel and emerging as fewer orderly blocks](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 **Project status:** The maintainer has paused work while continuing to study machine learning.
 
